@@ -48,7 +48,11 @@ pip install -r requirements.txt
 # Baseline on the bundled sample (smoke test)
 python src/train.py --data data/sample_movies.csv --model tfidf
 
-# Full dataset (see data/README.md to download it), and save the model
+# Train other models (see data/README.md to download full dataset)
+python src/train.py --data IMDB-Movie-Data.csv --model use
+python src/train.py --data IMDB-Movie-Data.csv --model distilbert
+
+# Save the baseline model for prediction
 python src/train.py --data IMDB-Movie-Data.csv --model tfidf --save model.joblib
 
 # Predict a rating from a plot description
