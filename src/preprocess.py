@@ -21,3 +21,7 @@ def load_data(csv_path: str) -> pd.DataFrame:
     df = df[df["description"].str.len() > 10]
     df["clean"] = df["description"].apply(clean_text)
     return df.reset_index(drop=True)
+
+def clip_rating(rating: float, lo: float = 1.0, hi: float = 10.0) -> float:
+    """Clamp a predicted rating to the valid IMDb scale (Ridge can regress outside it)."""
+    return max(lo, min(hi, rating))

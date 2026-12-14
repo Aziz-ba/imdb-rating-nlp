@@ -1,7 +1,7 @@
 import pathlib
 import pandas as pd
 import pytest
-from preprocess import clean_text, load_data
+from preprocess import clean_text, load_data, clip_rating
 
 
 def test_clean_text_lowercases_and_strips_punctuation():
@@ -22,3 +22,9 @@ def test_load_data_drops_short_descriptions(tmp_path):
     df = load_data(str(csv))
     assert len(df) == 1
     assert "proper" in df["description"].iloc[0]
+
+
+def test_clip_rating_clamps_out_of_range_values():
+    assert clip_rating(12.4) == 10.0
+    assert clip_rating(-1.5) == 1.0
+    assert clip_rating(6.7) == 6.7
