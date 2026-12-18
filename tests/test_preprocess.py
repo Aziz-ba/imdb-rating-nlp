@@ -10,7 +10,7 @@ def test_clean_text_lowercases_and_strips_punctuation():
 
 def test_load_data_returns_expected_columns(tmp_path):
     csv = tmp_path / "movies.csv"
-    csv.write_text("Title,Description,Rating\nA Film,A great movie,8.5\nAnother,Short one,7.0\n")
+    csv.write_text("Title,Description,Rating\nA Film,A great movie indeed,8.5\nAnother,A decent one too,7.0\n")
     df = load_data(str(csv))
     assert set(["description", "rating", "clean"]).issubset(df.columns)
     assert len(df) == 2
