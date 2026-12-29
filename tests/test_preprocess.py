@@ -8,6 +8,10 @@ def test_clean_text_lowercases_and_strips_punctuation():
     assert clean_text("Hello, World!") == "hello world"
 
 
+def test_clean_text_separates_hyphenated_and_adjacent_words():
+    assert clean_text("A page-turner, well-told.") == "a page turner well told"
+
+
 def test_load_data_returns_expected_columns(tmp_path):
     csv = tmp_path / "movies.csv"
     csv.write_text("Title,Description,Rating\nA Film,A great movie indeed,8.5\nAnother,A decent one too,7.0\n")

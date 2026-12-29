@@ -4,9 +4,16 @@ import string
 import pandas as pd
 
 def clean_text(text: str) -> str:
-    """Lowercase and strip punctuation."""
+    """Lowercase and strip punctuation.
+
+    Punctuation is replaced with a space (not removed outright), so a hyphen
+    or comma between words doesn't glue them into one token, e.g.
+    "page-turner, well-told" -> "page turner well told" rather than
+    "pageturner welltold".
+    """
     text = str(text).lower()
-    return re.sub(f"[{re.escape(string.punctuation)}]", "", text)
+    text = re.sub(f"[{re.escape(string.punctuation)}]", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
 
 def load_data(csv_path: str) -> pd.DataFrame:
     """Load a movies CSV and return columns: description, rating.
