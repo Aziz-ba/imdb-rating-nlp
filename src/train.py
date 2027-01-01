@@ -23,11 +23,19 @@ def evaluate(y_true, y_pred):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True)
-    ap.add_argument("--model", choices=["tfidf"], default="tfidf",
-                    help="tfidf baseline (USE/DistilBERT live in models.py and need TF/PyTorch)")
+    ap.add_argument("--model", choices=["tfidf", "use", "distilbert"], default="tfidf",
+                    help="tfidf baseline; use/distilbert are trained in "
+                         "notebooks/imdb_rating_nlp.ipynb, not yet wired to this CLI")
     ap.add_argument("--save")
     ap.add_argument("--test-size", type=float, default=0.2)
     args = ap.parse_args()
+
+    if args.model != "tfidf":
+        raise SystemExit(
+            f"--model {args.model} is not wired to this CLI yet. It was trained in "
+            f"notebooks/imdb_rating_nlp.ipynb (see results/metrics.json for its reported "
+            f"metrics). Run that notebook directly, or use --model tfidf here."
+        )
 
     df = load_data(args.data)
     print(f"Loaded {len(df)} rows.")

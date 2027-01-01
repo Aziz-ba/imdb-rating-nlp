@@ -48,9 +48,9 @@ pip install -r requirements.txt
 # Baseline on the bundled sample (smoke test)
 python src/train.py --data data/sample_movies.csv --model tfidf
 
-# Train other models (see data/README.md to download full dataset)
-python src/train.py --data IMDB-Movie-Data.csv --model use
-python src/train.py --data IMDB-Movie-Data.csv --model distilbert
+# USE + DistilBERT were trained in notebooks/imdb_rating_nlp.ipynb (heavier TF/PyTorch deps,
+# see data/README.md to download the full dataset); their reported metrics are in results/metrics.json.
+# Passing --model use/distilbert here exits with a pointer to the notebook instead of training.
 
 # Save the baseline model for prediction
 python src/train.py --data IMDB-Movie-Data.csv --model tfidf --save model.joblib
